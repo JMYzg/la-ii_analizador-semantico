@@ -5,6 +5,8 @@ import mx.edu.analizador.lexico.Lexer;
 import mx.edu.analizador.lexico.Token;
 //9999999999999999999999999999999999
 import mx.edu.analizador.semantico.ErrorContinue;
+import mx.edu.analizador.semantico.ErrorOperacionIncompatible;
+import mx.edu.analizador.semantico.ErrorVariableNoDeclarada;
 import mx.edu.analizador.semantico.ErrorSemantico;
 
 import javax.swing.*;
@@ -173,6 +175,8 @@ public class VentanaPrincipal extends JFrame {
             // Error 99999999999999999999999999999999
             // Error 9 - Uso incorrecto de continue
             List<ErrorSemantico> errores = new ErrorContinue().analizar(tokens);
+            errores.addAll(new ErrorOperacionIncompatible().analizar(tokens)); //error 11
+            errores.addAll(new ErrorVariableNoDeclarada().analizar(tokens)); //error 1
             for (int i = 0; i < errores.size(); i++) {
                 ErrorSemantico error = errores.get(i);
                 modeloErrores.addRow(new Object[]{
